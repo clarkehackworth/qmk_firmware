@@ -19,7 +19,7 @@ OS_DETECTION_ENABLE = yes
 CUSTOM_MATRIX = lite
 SRC += matrix.c analog.c
 
-SRC += dyn_serial.c factory.c
+SRC += dyn_serial.c factory.c key_stream.c
 
 DEFAULT_FOLDER = framework/ansi
 

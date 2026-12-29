@@ -6,6 +6,7 @@
 #include "matrix.h"
 #include "factory.h"
 #include "framework.h"
+#include "key_stream.h"
 #if defined(RGB_MATRIX_ENABLE)
 #include "rgb_matrix.h"
 #endif
@@ -104,6 +105,11 @@ bool handle_hid(uint8_t *data, uint8_t length) {
             handle_factory_command(command_data);
             // Don't let VIA handle it
             return true;
+#if defined(RGB_MATRIX_ENABLE)
+        case KEY_STREAM_CMD:
+            key_stream_receive(data, length);
+            return true;
+#endif
         default:
             //uprintf("Unrecognized command ID: %u\n", command_id);
             break;
